@@ -42,24 +42,24 @@ Les pages de cas d’utilisation permettent de :
 
 | Cas d'utilisation | Description | Statut |
 |-------------------|-------------|--------|
-| [Authentication & User Roles](../Authentication-User-Roles) | Gestion des comptes utilisateurs, rôles (parent/enfant/admin) et refresh tokens JWT | Défini |
-| [Group Management](../Group-Management) | Création et administration des groupes familiaux (famille / organisation) | Défini |
-| [OAuth Accounts](../OAuth-Accounts) | Connexion via Auth0 et synchronisation des comptes sociaux (mock Instagram → réel) | Défini |
-| [Content Synchronization (Instagram Mock)](../Content-Synchronization) | Récupération des contenus depuis les plateformes liées pour analyse IA | Défini |
-| [AI Analysis (Mistral Integration)](../AI-Analysis) | Analyse des contenus via moteur Mistral (mock, puis hybride local + API) | Défini |
-| [Alerts & Notifications Flow (Mercure)](../Notification-Flow) | Détection, génération et diffusion temps réel des alertes via Mercure | Défini |
-| [Reports Generation](../Reports-Generation) | Génération automatique des rapports PDF hebdomadaires et stockage local/S3 | Défini |
-| [Email Integration (Brevo)](../Email-Integration) | Envoi automatique des rapports et alertes via Brevo (API SMTP) | Défini |
-| [Subscription Flow (Stripe)](../Subscription-Flow) | Gestion complète du cycle d'abonnement (Checkout, plans, paiements, webhooks) | Défini |
-| [Lifecycle & Expiration Management](../Subscription-Lifecycle) | Vérification automatique quotidienne des abonnements expirés et bascule vers plan Free | Défini |
-| [Parent Dashboard](../Parent-Dashboard) | Vue principale : alertes, rapports, activités, abonnement et statistiques IA | Défini |
-| [Child Monitoring](../Child-Monitoring) | Suivi individuel des enfants : comptes liés, alertes personnelles et activité | Défini |
-| [Admin Panel](../Admin-Panel) | Supervision globale : utilisateurs, groupes, abonnements et logs | Défini |
-| [Storage System (Local → S3)](../Storage-System) | Migration progressive du stockage local vers S3 pour rapports, factures et médias | Défini |
-| [CleverCloud Deployment](../CleverCloud-Deployment) | Déploiement automatisé du backend, frontend et Mercure sur CleverCloud | Défini |
-| [GitHub Actions CI/CD](../CI-CD) | Pipeline d'intégration continue : tests, qualité, build, et déploiement | Défini |
-| [Release 1.0.0 – Publication](../Release-1.0.0) | Livraison finale du MVP HALO (tag Git, build Docker, démo publique) | Défini |
-| [API Endpoints Overview](../API-Endpoints) | Documentation centralisée de toutes les routes REST HALO | Défini |
+| [Authentication & User Roles](Authentication-User-Roles) | Gestion des comptes utilisateurs, rôles (parent/enfant/admin) et refresh tokens JWT | Défini |
+| [Group Management](Group-Management) | Création et administration des groupes familiaux (famille / organisation) | Défini |
+| [OAuth Accounts](OAuth-Accounts) | Connexion via Auth0 et synchronisation des comptes sociaux (mock Instagram → réel) | Défini |
+| [Content Synchronization (Instagram Mock)](Content-Synchronization) | Récupération des contenus depuis les plateformes liées pour analyse IA | Défini |
+| [AI Analysis (Mistral Integration)](AI-Analysis) | Analyse des contenus via moteur Mistral (mock, puis hybride local + API) | Défini |
+| [Alerts & Notifications Flow (Mercure)](Notification-Flow) | Détection, génération et diffusion temps réel des alertes via Mercure | Défini |
+| [Reports Generation](Reports-Generation) | Génération automatique des rapports PDF hebdomadaires et stockage local/S3 | Défini |
+| [Email Integration (Brevo)](Email-Integration) | Envoi automatique des rapports et alertes via Brevo (API SMTP) | Défini |
+| [Subscription Flow (Stripe)](Subscription-Flow) | Gestion complète du cycle d'abonnement (Checkout, plans, paiements, webhooks) | Défini |
+| [Lifecycle & Expiration Management](Subscription-Lifecycle) | Vérification automatique quotidienne des abonnements expirés et bascule vers plan Free | Défini |
+| [Parent Dashboard](Parent-Dashboard) | Vue principale : alertes, rapports, activités, abonnement et statistiques IA | Défini |
+| [Child Monitoring](Child-Monitoring) | Suivi individuel des enfants : comptes liés, alertes personnelles et activité | Défini |
+| [Admin Panel](Admin-Panel) | Supervision globale : utilisateurs, groupes, abonnements et logs | Défini |
+| [Storage System (Local → S3)](Storage-System) | Migration progressive du stockage local vers S3 pour rapports, factures et médias | Défini |
+| [CleverCloud Deployment](CleverCloud-Deployment) | Déploiement automatisé du backend, frontend et Mercure sur CleverCloud | Défini |
+| [GitHub Actions CI/CD](CI-CD) | Pipeline d'intégration continue : tests, qualité, build, et déploiement | Défini |
+| [Release 1.0.0 – Publication](Release-1.0.0) | Livraison finale du MVP HALO (tag Git, build Docker, démo publique) | Défini |
+| [API Endpoints Overview](API-Endpoints) | Documentation centralisée de toutes les routes REST HALO | Défini |
 
 ---
 
