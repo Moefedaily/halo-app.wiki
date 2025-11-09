@@ -5,7 +5,7 @@ HALO est une plateforme de supervision parentale intelligente qui aide les famil
 
 ---
 
-## 🎯 Objectif du projet
+## Objectif du projet
 
 > Offrir un outil simple et puissant permettant aux parents de suivre les interactions numériques de leurs enfants, d’analyser les risques (harcèlement, propos toxiques, contenus inappropriés), et d’obtenir des rapports clairs et automatisés.
 
