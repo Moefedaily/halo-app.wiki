@@ -204,4 +204,3 @@ CI/CD via **GitHub Actions** :
 ---
 
 Projet HALO – Architecture technique (v1.0.0)
-```
