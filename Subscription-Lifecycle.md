@@ -1,175 +1,155 @@
-<h1>Use Case – Stripe Integration (Checkout + Webhooks)</h1>
+<h1>Use Case – Lifecycle &amp; Expiration Management</h1>
 <h2>1. Objective</h2>
-<p>Mettre en place le <strong>flux complet d’abonnement et de paiement</strong> via <strong>Stripe</strong>, permettant aux parents de souscrire à un plan <strong>Pro</strong> ou <strong>Trial</strong>, et d’activer les fonctionnalités avancées du système HALO.<br>
-Ce cas d’utilisation couvre la <strong>création de sessions de paiement</strong>, la <strong>gestion des webhooks Stripe</strong> et la <strong>synchronisation automatique</strong> des données d’abonnement et de facturation dans la base HALO.</p>
-<p>L’objectif final : garantir une expérience fluide et sécurisée pour les utilisateurs tout en assurant la cohérence entre <strong>Stripe</strong> et le <strong>système interne</strong>.</p>
+<p>Mettre en place la <strong>gestion automatique du cycle de vie des abonnements</strong> dans HALO.<br>
+Ce système vérifie chaque jour l’état des abonnements (Stripe et base locale) afin de :</p>
+<ul>
+<li>
+<p><strong>expirer</strong> ceux arrivés à terme,</p>
+</li>
+<li>
+<p><strong>rétrograder</strong> automatiquement les groupes concernés vers le plan <strong>Free</strong>,</p>
+</li>
+<li>
+<p>et <strong>notifier</strong> les utilisateurs de tout changement d’état.</p>
+</li>
+</ul>
+<p>L’objectif est d’assurer une <strong>cohérence continue</strong> entre le backend HALO, Stripe, et les droits des utilisateurs, sans intervention manuelle.</p>
 <hr>
 <h2>2. Actors</h2>
 
 Acteur | Description
 -- | --
-Parent | Utilisateur souhaitant souscrire à un plan HALO Pro
-Système HALO | Crée la session de paiement et synchronise les abonnements
-Stripe | Gère le paiement, la facturation et envoie les webhooks
-NotificationService / Email (Brevo) | Informe le parent du succès ou de l’échec du paiement
+Système HALO (Worker / CRON) | Vérifie et met à jour les abonnements expirés
+Parent | Reçoit une notification si son abonnement est expiré
+Stripe | Source des informations réelles de paiement
+NotificationService / Brevo | Envoie l’alerte d’expiration par email
+Admin | Peut consulter les logs et les abonnements désactivés
 
 
 <hr>
 <h2>7. Linked Endpoints</h2>
-<pre><code>GET    /api/plans
-POST   /api/stripe/create-session
-POST   /api/stripe/webhook
+<pre><code>POST   /api/stripe/webhook
 GET    /api/subscriptions
-GET    /api/payments
+GET    /api/subscriptions/expired
+POST   /api/subscriptions/refresh
 </code></pre>
 <hr>
 <h2>8. Expected Output</h2>
 <ul>
 <li>
-<p>Un parent peut initier et finaliser un paiement Stripe depuis HALO</p>
+<p>Les abonnements expirés changent automatiquement de statut → <code>expired</code></p>
 </li>
 <li>
-<p>Les données sont synchronisées en temps réel avec la base interne :</p>
-<ul>
-<li>
-<p><code>subscriptions.status</code> = <code>active</code></p>
+<p>Les groupes concernés basculent sur le plan <code>Free</code></p>
 </li>
 <li>
-<p><code>payments.status</code> = <code>paid</code></p>
-</li>
-</ul>
+<p>Une notification d’expiration est envoyée au parent</p>
 </li>
 <li>
-<p>Une facture PDF Stripe est enregistrée dans <code>payments.invoice_pdf</code></p>
+<p>Le système conserve une trace complète dans les logs</p>
 </li>
 <li>
-<p>Une notification est envoyée en cas de succès ou d’échec</p>
-</li>
-<li>
-<p>Le frontend affiche la confirmation et les détails du plan</p>
+<p>Aucune intervention manuelle n’est nécessaire</p>
 </li>
 </ul>
 <hr>
 <h2>9. Postconditions</h2>
 <ul>
 <li>
-<p>L’abonnement du groupe est actif et relié au bon plan</p>
+<p>Les abonnements obsolètes sont désactivés proprement</p>
 </li>
 <li>
-<p>Les détails du paiement sont stockés et traçables</p>
+<p>Les groupes expirés reviennent au plan <strong>Free</strong></p>
 </li>
 <li>
-<p>Le webhook Stripe est validé et loggé</p>
+<p>Les parents ont été notifiés avec succès</p>
 </li>
 <li>
-<p>Le parent reçoit un email de confirmation</p>
+<p>Les logs journaliers sont archivés dans <code>/var/log/subscriptions.log</code></p>
 </li>
 <li>
-<p>Le plan précédent (Free/Trial) est remplacé par <code>Pro</code></p>
+<p>Le système reste cohérent avec Stripe</p>
 </li>
 </ul>
 <hr>
 <h2>10. Dependencies</h2>
 <ul>
 <li>
-<p>Issue 19 – <strong>Stripe Checkout Integration</strong></p>
+<p>Use Case : <strong>Stripe Integration (Checkout + Webhooks)</strong></p>
 </li>
 <li>
-<p>Issue 20 – <strong>Lifecycle &amp; Expiration Management</strong></p>
+<p>Phase 5 : <strong>Abonnement &amp; Paiements</strong></p>
 </li>
 <li>
-<p>Phase 5 – <strong>Abonnement &amp; Paiements</strong></p>
+<p>Phase 8 : <strong>Brevo Integration (emailing)</strong></p>
 </li>
 <li>
-<p>Phase 8 – <strong>Emailing (Brevo Integration)</strong></p>
+<p>Service : <code>NotificationService</code> opérationnel</p>
 </li>
 <li>
-<p>Entity : <code>plans</code>, <code>subscriptions</code>, <code>payments</code>, <code>notifications</code></p>
+<p>Commande : <code>php bin/console halo:check-subscriptions</code></p>
 </li>
 </ul>
 <hr>
 <h2>11. Notes techniques</h2>
 <ul>
 <li>
-<p><strong>Librairie :</strong> <code>stripe/stripe-php</code></p>
-</li>
-<li>
-<p><strong>Mode :</strong> Test (<code>https://checkout.stripe.com/test</code>)</p>
-</li>
-<li>
-<p><strong>Webhook Endpoint :</strong> <code>/api/stripe/webhook</code></p>
-</li>
-<li>
-<p><strong>Événements écoutés :</strong></p>
-<ul>
-<li>
-<p><code>checkout.session.completed</code></p>
-</li>
-<li>
-<p><code>invoice.payment_succeeded</code></p>
-</li>
-<li>
-<p><code>customer.subscription.deleted</code></p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Stockage :</strong></p>
-<ul>
-<li>
-<p>Facture PDF → <code>/storage/invoices/</code> (local) → S3 (phase ultérieure)</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Logs :</strong></p>
-<ul>
-<li>
-<p><code>var/log/stripe.log</code></p>
-</li>
-<li>
-<p>Informations : session_id, payment_intent, status, errors</p>
-</li>
-</ul>
-</li>
-</ul>
-<h3>Exemple de payload webhook</h3>
-<pre><code class="language-json">{
-  "id": "evt_1P5ABCDEFghij1234",
-  "type": "checkout.session.completed",
-  "data": {
-    "object": {
-      "id": "cs_test_12345",
-      "customer_email": "parent@halo.app",
-      "subscription": "sub_ABC123",
-      "payment_status": "paid"
-    }
-  }
-}
+<p><strong>CRON recommandé :</strong></p>
+<pre><code class="language-bash">0 3 * * * php /app/bin/console halo:check-subscriptions &gt;&gt; /app/var/log/subscriptions.log 2&gt;&amp;1
 </code></pre>
+</li>
+<li>
+<p><strong>Statuts d’abonnement pris en charge :</strong></p>
+<ul>
+<li>
+<p><code>trialing</code></p>
+</li>
+<li>
+<p><code>active</code></p>
+</li>
+<li>
+<p><code>canceled</code></p>
+</li>
+<li>
+<p><code>expired</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Logs enregistrés dans :</strong><br>
+<code>/var/log/subscriptions.log</code></p>
+</li>
+<li>
+<p><strong>Format de log :</strong></p>
+<pre><code>[2025-11-10 03:00] Subscription #42 (group #5): trialing → expired
+Notification envoyée à parent1@halo.app
+</code></pre>
+</li>
+<li>
+<p><strong>Worker / Queue (optionnel) :</strong><br>
+Peut être remplacé par un <code>Messenger</code> Symfony pour exécution asynchrone.</p>
+</li>
+</ul>
 <hr>
 <h2>12. Future Extensions</h2>
 <ul>
 <li>
-<p>Activation du <strong>mode Live</strong> avec clés de production Stripe</p>
+<p>Envoi automatique d’un <strong>rappel 24h avant expiration</strong></p>
 </li>
 <li>
-<p>Génération automatique de factures HALO (en plus de celles de Stripe)</p>
+<p>Rétablissement automatique après <strong>paiement Stripe réussi</strong></p>
 </li>
 <li>
-<p>Gestion des <strong>remboursements</strong> et <strong>paiements échoués</strong></p>
+<p>Intégration d’un <strong>dashboard d’abonnements admin</strong></p>
 </li>
 <li>
-<p>Intégration du <strong>Customer Portal Stripe</strong> (modification/cancellation directe)</p>
+<p>Historique complet des transitions d’état (<code>SubscriptionLog</code>)</p>
 </li>
 <li>
-<p>Support des <strong>paiements récurrents</strong> automatiques (renouvellement)</p>
-</li>
-<li>
-<p>Dashboard admin pour suivi des revenus et statistiques</p>
+<p>Ajout d’un <strong>job retry</strong> pour les échecs d’envoi email</p>
 </li>
 </ul>
 <hr>
-<p><strong>Projet HALO – Cas d’utilisation : Stripe Integration (Checkout + Webhooks)</strong><br>
+<p><strong>Projet HALO – Cas d’utilisation : Lifecycle &amp; Expiration Management</strong><br>
 Version : 1.0.0<br>
 Mise à jour : Novembre 2025</p>
