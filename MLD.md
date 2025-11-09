@@ -71,8 +71,8 @@ Les données sont organisées en **six domaines fonctionnels** :
 
 ## 2. Visualisation du schéma
 
-Lien vers le diagramme complet sur **dbdiagram.io** :  
-[[Voir le schéma HALO sur dbdiagram.io](https://dbdiagram.io/d/6819ece35b2fc4582f69e91b)](https://dbdiagram.io/d/6819ece35b2fc4582f69e91b)
+Lien vers le diagramme complet :  
+[Le schéma HALO sur **dbdiagram.io**](https://dbdiagram.io/d/6819ece35b2fc4582f69e91b)
 
 ---
 
