@@ -13,6 +13,7 @@
 ---
 
 ## Core System
+- [Sécurité & RGPD](Security-RGPD)
 - [Authentication & User Roles](Authentication-User-Roles)
 - [Authentication & OAuth](OAuth-Accounts)
 - [Email Integration (Brevo)](Email-Integration)
