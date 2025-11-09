@@ -47,6 +47,7 @@ Les pages de cas d’utilisation permettent de :
 | [Reports Generation](./Reports-Generation) | Génération de rapports PDF hebdomadaires | Défini |
 | [Subscription Flow](./Subscription-Flow) | Cycle de vie complet des abonnements (Stripe + Free plan) | Défini |
 | [Notification Flow](./Notification-Flow) | Gestion des alertes temps réel (Mercure + fallback email) | Défini |
+| [AI Analysis (Mistral Integration)](./AI-Analysis) | Analyse des contenus via Mistral (texte, image, score de risque, intégration backend + mock initial) | Défini |
 | [OAuth Accounts](./OAuth-Accounts) | Connexion et synchronisation des comptes sociaux (mock puis réel) | Défini |
 | [Admin Panel](./Admin-Panel) | Interface et fonctionnalités administrateur | En préparation |
 
