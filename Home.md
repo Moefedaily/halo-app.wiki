@@ -35,16 +35,16 @@ HALO s’appuie sur :
 
 | Phase | Description | Statut |
 |-------|--------------|--------|
-| 1 | Environnement Docker + Configuration de base
-| 2 | Authentification + OAuth (Mock Instagram)
-| 3 | Gestion des Groupes, Utilisateurs et Alertes
-| 4 | Génération de Rapports PDF (local)
-| 5 | Paiements & Abonnements (Stripe Test Mode)
-| 6 | Notifications (Mercure)
-| 7 | E-mails (Brevo Sandbox)
-| 8 | Analyse IA (Mistral + Workers)
-| 9 | Migration vers S3 / Cloud Storage
-| 10 | CI/CD + Release v1.0.0
+| 1 | Environnement Docker + Configuration de base | in progress |
+| 2 | Authentification + OAuth (Mock Instagram)| Todo |
+| 3 | Gestion des Groupes, Utilisateurs et Alertes| Todo |
+| 4 | Génération de Rapports PDF (local)| Todo |
+| 5 | Paiements & Abonnements (Stripe Test Mode)| Todo |
+| 6 | Notifications (Mercure)| Todo |
+| 7 | E-mails (Brevo Sandbox)| Todo |
+| 8 | Analyse IA (Mistral + Workers) | Todo |
+| 9 | Migration vers S3 / Cloud Storage | Todo |
+| 10 | CI/CD + Release v1.0.0 | Todo |
 
 ---
 
