@@ -13,7 +13,9 @@
 ---
 
 ## Core System
+- [Authentication & User Roles](../Authentication-User-Roles)
 - [Authentication & OAuth](./OAuth-Accounts)
+- [Email Integration (Brevo)](../Email-Integration)
 - [Group Management](./Group-Management)
 - [Parent Dashboard](./Parent-Dashboard)
 - [Child Monitoring](./Child-Monitoring)
