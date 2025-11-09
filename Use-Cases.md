@@ -49,7 +49,8 @@ Les pages de cas d’utilisation permettent de :
 | [Notification Flow](./Notification-Flow) | Gestion des alertes temps réel (Mercure + fallback email) | Défini |
 | [AI Analysis (Mistral Integration)](./AI-Analysis) | Analyse des contenus via Mistral (texte, image, score de risque, intégration backend + mock initial) | Défini |
 | [OAuth Accounts](./OAuth-Accounts) | Connexion et synchronisation des comptes sociaux (mock puis réel) | Défini |
-| [Admin Panel](./Admin-Panel) | Interface et fonctionnalités administrateur | En préparation |
+| [Content Synchronization (Instagram Mock)](./Content-Synchronization) | Fetch and synchronize social content (mock or real API) into HALO for AI analysis | Défini |
+| [Admin Panel](./Admin-Panel) | Interface et fonctionnalités administrateur | Défini |
 
 ---
 
