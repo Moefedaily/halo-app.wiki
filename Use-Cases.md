@@ -42,13 +42,13 @@ Les pages de cas d’utilisation permettent de :
 
 | Cas d’utilisation | Description | Statut |
 |--------------------|--------------|--------|
-| [Parent Dashboard](./Parent-Dashboard.md) | Tableau de bord principal : alertes, contenus, rapports | Défini |
-| [Child Monitoring](./Child-Monitoring.md) | Gestion et suivi des comptes enfants | Défini |
-| [Reports Generation](./Reports-Generation.md) | Génération de rapports PDF hebdomadaires | Défini |
-| [Subscription Flow](./Subscription-Flow.md) | Cycle de vie complet des abonnements (Stripe + Free plan) | Défini |
-| [Notification Flow](./Notification-Flow.md) | Gestion des alertes temps réel (Mercure + fallback email) | Défini |
-| [OAuth Accounts](./OAuth-Accounts.md) | Connexion et synchronisation des comptes sociaux (mock puis réel) | Défini |
-| [Admin Panel](./Admin-Panel.md) | Interface et fonctionnalités administrateur | En préparation |
+| [Parent Dashboard](./Parent-Dashboard) | Tableau de bord principal : alertes, contenus, rapports | Défini |
+| [Child Monitoring](./Child-Monitoring) | Gestion et suivi des comptes enfants | Défini |
+| [Reports Generation](./Reports-Generation) | Génération de rapports PDF hebdomadaires | Défini |
+| [Subscription Flow](./Subscription-Flow) | Cycle de vie complet des abonnements (Stripe + Free plan) | Défini |
+| [Notification Flow](./Notification-Flow) | Gestion des alertes temps réel (Mercure + fallback email) | Défini |
+| [OAuth Accounts](./OAuth-Accounts) | Connexion et synchronisation des comptes sociaux (mock puis réel) | Défini |
+| [Admin Panel](./Admin-Panel) | Interface et fonctionnalités administrateur | En préparation |
 
 ---
 
