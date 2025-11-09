@@ -51,22 +51,22 @@ HALO s’appuie sur :
 ## Structure de la documentation
 
 ### Partie technique
-- [Architecture](./Architecture)
-- [Setup & Installation](./Setup-Installation)
-- [Roadmap & Phases](./Roadmap-Phases)
-- [Développement Standards](./Development-Standards)
-- [Stockage Local → S3](./Storage-System)
+- [Architecture](../Architecture)
+- [Setup & Installation](../Setup-Installation)
+- [Roadmap & Phases](../Roadmap-Phases)
+- [Développement Standards](../Development-Standards)
+- [Stockage Local → S3](../Storage-System)
 
 ### Partie fonctionnelle
-- [MLD – Modèle Logique de Données](./MLD)
-- [Maquettes – Interface & UX (Figma)](./Maquettes)
-- [API Endpoints (Swagger Overview)](./API-Endpoints)
-- [Use Cases – Scénarios Utilisateurs](./Use-Cases)
+- [MLD – Modèle Logique de Données](../MLD)
+- [Maquettes – Interface & UX (Figma)](../Maquettes)
+- [API Endpoints (Swagger Overview)](../API-Endpoints)
+- [Use Cases – Scénarios Utilisateurs](../Use-Cases)
 
 ### Partie conformité & production
-- [Sécurité & RGPD](./Security-RGPD)
-- [CI/CD & Déploiement CleverCloud](./CICD-Deployment)
-- [Demo & Présentation Finale](./Demo-Presentation)
+- [Sécurité & RGPD](../Security-RGPD)
+- [CI/CD & Déploiement CleverCloud](../CI-CD)
+- [Demo & Présentation Finale](../Demo-Presentation)
 
 ---
 
