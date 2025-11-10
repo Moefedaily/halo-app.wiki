@@ -100,9 +100,9 @@ Chaque page suit la même trame standardisée :
 ## 6. Relations avec le MLD et les Endpoints
 
 Chaque Use Case se connecte directement à :
-- Les **entités** définies dans le [Modèle Logique de Données (MLD)](./MLD)
-- Les **routes REST API** décrites dans [Endpoints](./Endpoints)
-- Les **phases** du [Roadmap fonctionnel](./Roadmap-Phases)
+- Les **entités** définies dans le [Modèle Logique de Données (MLD)](MLD)
+- Les **routes REST API** décrites dans [Endpoints](API-Endpoints)
+- Les **phases** du [Roadmap fonctionnel](Roadmap-Phases)
 
 Exemple :
 ```
@@ -119,11 +119,11 @@ Use Case: Reports Generation
 
 ## 7. Liens utiles
 
-- [MLD – Modèle Logique de Données](./MLD)
-- [Endpoints – API Reference](./Endpoints)
-- [Architecture technique](./Architecture)
-- [Roadmap & Phases](./Roadmap-Phases)
-- [Stockage Local → S3](./Storage-System)
+- [MLD – Modèle Logique de Données](MLD)
+- [Endpoints – API Reference](API-Endpoints)
+- [Architecture technique](Architecture)
+- [Roadmap & Phases](Roadmap-Phases)
+- [Stockage Local → S3](Storage-System)
 
 ---
 
